@@ -7,7 +7,9 @@ Containers needed:
 - Pre-processor Container
 
 The ETL input will look like:
+```
 { 'text': 'text to classify', 'uuid': 'a uuid mapping back to the file used' }
+```
 
 The Preprocessor Container
 
