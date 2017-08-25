@@ -17,6 +17,7 @@ Preprocessor Container
 description: string, // preprocessed skill string
 not_skill: 0 (int), // counter for number of "not a skill" labels
 is_a_skill: 0 (int), // counter for number of "is a skill" labels
+uuid: string, // uuid of the text, maps back to a dataset 
 details: {
           source_date: date // date this preprocessed skill created
           preprocessor_id: string // version id of the preprocessor
