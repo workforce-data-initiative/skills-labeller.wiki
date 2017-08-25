@@ -6,7 +6,7 @@ Containers needed:
 - ML Container
 - Pre-processor Container
 
-Preprocessor Container
+The Preprocessor Container
 
 ... takes text, uuid off of the Redis queue
 
@@ -25,7 +25,7 @@ details: {
 }
 ```
 
-Machine Learning Container
+The Machine Learning Container
 
 ... samples the MongoDB Container, collection 'unlabeled_skills'
 
@@ -39,10 +39,13 @@ details: {
           date_predicted: date, // date this prediction was made
           oracle_importance: float, // oracle active learning importance (not confidence)
           oracle_id: str, // version of the oracle (vowpal wabbit)
-          predicted_count: integer // number of times predicted
+          predicted_count: integer, // number of times predicted
+          taught: bool, // indicator if the oracle used this example to teach itself or not*
          }
 }
 ```
 
 Where the front end does biased sampling (we can do random from top N for now) over `oracle_importance`
 * vowpal wabbit note: use `--link=logistic`, uses 1/(1+exp(-x)), and `--loss_function=logistic`. Or we can use `--link=glf1` for [-1, +1] limits. see [vowpal wabbit predicting probabilities](https://github.com/JohnLangford/vowpal_wabbit/wiki/Predicting-probabilities) 
+
+* oracle note: examples that have `taught: false` and `not_a_skill`/`is_a_skill` ratios can be used for hold out testing of the accuracy of the oracle. This is orcale metadata periodically updated and stored, available via an api call and maybe displayed as a line chart in the front end.
